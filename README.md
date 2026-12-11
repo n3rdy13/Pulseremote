@@ -28,6 +28,21 @@ The device never connects. The phone broadcasts 13 fake 16-bit service UUIDs car
 | F8 | AF66 | 0B6D | calculated (bit 3 untested) |
 | F9 | 2667 | 0B7C | calculated (bit 3 untested) |
 
+## Features
+
+- **Control:** level dial (drag the ring, tap the middle to start), − and +, quick level chips, and a run timer.
+- **Stop bar:** a Stop button pinned to the bottom of every tab.
+- **Hold to run:** the device runs only while your finger is on the button.
+- **Patterns:** bar-graph previews, ramps, edits that apply while playing, and Surprise mode (random levels and times).
+- **Test frequencies 8–15:** send each one, mark it as working or not, and working levels join the dial.
+- **Devices:** save more than one device ID and switch between them.
+- **Siri and Shortcuts:** "Start Climb in Pulse Remote", "Stop Pulse Remote", and Set Level. Each opens the app first.
+- **Auto-stop timer:** with a notification if it runs out while another app is open.
+
+## Leaving the app
+
+iPhones can't send these broadcasts while the app is in the background. The device keeps its last command when you switch apps or lock the phone, and a playing pattern holds its current step until you come back. Turn on Settings › Stop when I leave the app to send Stop as you leave instead.
+
 ## Build
 
-Push to `main`. GitHub Actions builds `PulseRemote-unsigned.ipa` (Actions tab → latest run → Artifacts). Sign and install it with your developer certificate (Sideloadly, ESign, etc.).
+Push to `main` or an `upgrades/` branch. GitHub Actions builds `PulseRemote-unsigned.ipa` (Actions tab → latest run → Artifacts). Sign and install it with your developer certificate (Sideloadly, ESign, etc.).

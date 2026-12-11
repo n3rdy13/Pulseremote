@@ -3,6 +3,8 @@ import Foundation
 
 /// Sends commands by broadcasting them for a short burst, like NanaGoo does.
 final class Broadcaster: NSObject, ObservableObject, CBPeripheralManagerDelegate {
+    static let shared = Broadcaster()
+
     @Published private(set) var isReady = false
     @Published private(set) var statusText = "Starting Bluetooth…"
     @Published private(set) var lastSent: String = "—"
