@@ -3,10 +3,12 @@ import SwiftUI
 struct StopButton: View {
     @EnvironmentObject var broadcaster: Broadcaster
     @EnvironmentObject var player: PatternPlayer
+    @EnvironmentObject var xtoys: XToysBridge
     var onStop: () -> Void = {}
 
     var body: some View {
         Button {
+            xtoys.stopButtonPressed()
             player.stop(sendStop: false)
             broadcaster.send(frequency: 0, label: "Stop")
             onStop()

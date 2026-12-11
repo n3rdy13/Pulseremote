@@ -6,6 +6,8 @@ final class Broadcaster: NSObject, ObservableObject, CBPeripheralManagerDelegate
     @Published private(set) var isReady = false
     @Published private(set) var statusText = "Starting Bluetooth…"
     @Published private(set) var lastSent: String = "—"
+    /// The frequency last sent (0 = stop), or nil after a raw captured command.
+    private(set) var lastFrequency: Int?
 
     /// Seconds each command is broadcast. NanaGoo uses about 1 second.
     var burstSeconds: Double {
@@ -23,10 +25,16 @@ final class Broadcaster: NSObject, ObservableObject, CBPeripheralManagerDelegate
     }
 
     func send(frequency: Int, label: String) {
-        send(payload: DeviceProtocol.payload(for: frequency), label: label)
+        sendPayload(DeviceProtocol.payload(for: frequency), label: label)
+        lastFrequency = frequency
     }
 
     func send(payload: [UInt8], label: String) {
+        sendPayload(payload, label: label)
+        lastFrequency = nil
+    }
+
+    private func sendPayload(_ payload: [UInt8], label: String) {
         guard isReady else {
             pending = (payload, label)
             return
@@ -50,7 +58,7 @@ final class Broadcaster: NSObject, ObservableObject, CBPeripheralManagerDelegate
             statusText = "Ready"
             if let p = pending {
                 pending = nil
-                send(payload: p.payload, label: p.label)
+                sendPayload(p.payload, label: p.label)
             }
         case .poweredOff:
             isReady = false
